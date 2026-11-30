@@ -86,6 +86,21 @@ export default function PaintBoothPage() {
         "For high-quality compressed air, a suitable upstream air dryer is recommended as part of the overall air-treatment system. The correct configuration depends on compressor conditions, required air quality and the painting process.",
     },
     {
+      question: "What compressed air filters do I need for a spray booth?",
+      answer:
+        "Spray booths typically need control of liquid water, oil aerosols and, where required, oil vapour. This is normally achieved with water separation and coalescing filtration, an activated carbon stage where needed, and a suitable air dryer upstream. The exact configuration depends on the compressor, the spray equipment and the coating manufacturer's air quality requirements.",
+    },
+    {
+      question: "Can water or oil in compressed air damage a paint finish?",
+      answer:
+        "Yes. Liquid water, oil aerosols and particles reaching the spray gun can contribute to paint defects such as spitting, fisheyes and poor adhesion. Correct filtration and drying help keep the air supply consistent.",
+    },
+    {
+      question: "Can TechnoCore supply and install air treatment for a spray booth?",
+      answer:
+        "Yes. TechnoCore can select, supply and, where required, install the air dryer and filtration for a spray booth air supply across Ireland. Send your compressor details and air demand for a quotation.",
+    },
+    {
       question: "Can TechnoCore size the complete system?",
       answer:
         "Yes. TechnoCore can review compressor capacity, air demand, operating pressure, dryer requirements, filtration and point-of-use requirements to select an appropriate air-treatment configuration.",
@@ -128,22 +143,26 @@ export default function PaintBoothPage() {
     url: "https://www.technocore.ie/products/paint-booth",
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.technocore.ie/" },
+      { "@type": "ListItem", position: 2, name: "Products", item: "https://www.technocore.ie/products" },
+      { "@type": "ListItem", position: 3, name: "Paint Booth Air Preparation", item: "https://www.technocore.ie/products/paint-booth" },
+    ],
+  };
+
   return (
     <SiteLayout>
       <Head>
         <title>
-          Paint Booth Air Filtration Ireland | Compressed Air for Spray Painting
-          | TechnoCore
+          Spray Booth Air Filters Ireland | TechnoCore
         </title>
 
         <meta
           name="description"
-          content="Paint booth compressed air filtration in Ireland. PP series air preparation systems for spray painting with water, oil aerosol and fine particle removal, pressure regulation and activated carbon options."
-        />
-
-        <meta
-          name="keywords"
-          content="paint booth air filtration Ireland, compressed air for spray painting, paint booth air preparation, spray painting air filter, compressed air filtration Ireland, automotive paint booth filtration, PP series filtration"
+          content="Spray booth compressed air filters in Ireland: PP series air preparation for paint booths, removing water, oil aerosols and fine particles. Get a quote."
         />
 
         <meta name="robots" content="index, follow" />
@@ -206,6 +225,13 @@ export default function PaintBoothPage() {
             __html: JSON.stringify(serviceSchema),
           }}
         />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
       </Head>
 
       {/* HERO */}
@@ -226,19 +252,27 @@ export default function PaintBoothPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 w-full">
           <div className="max-w-[690px]">
+            <p className="text-sm text-gray-300 mb-4">
+              <Link href="/" className="hover:text-green-400">Home</Link>
+              {" › "}
+              <Link href="/products" className="hover:text-green-400">Products</Link>
+              {" › "}
+              Paint Booth Air Preparation
+            </p>
+
             <p className="text-green-400 text-xs md:text-sm font-bold tracking-[0.22em] uppercase">
               Compressed Air for Spray Painting
             </p>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.98] mt-5">
-              Clean Air.
+              Spray Booth Air Filtration
               <span className="block text-green-400">
-                Perfect Finish.
+                in Ireland
               </span>
             </h1>
 
             <p className="text-lg text-gray-200 leading-relaxed mt-7 max-w-xl">
-              Professional compressed-air filtration for paint booths,
+              Clean air, perfect finish. Professional compressed-air filtration for paint booths,
               automotive refinishing and industrial coating. Remove water,
               oil aerosols and fine particles before they reach your spray gun.
             </p>
@@ -289,6 +323,13 @@ export default function PaintBoothPage() {
                 className="inline-flex justify-center items-center border border-white/40 hover:border-green-400 text-white font-semibold px-7 py-4 transition"
               >
                 Technical Data ↓
+              </a>
+
+              <a
+                href="tel:+353874386157"
+                className="inline-flex justify-center items-center border border-white/40 hover:border-green-400 text-white font-semibold px-7 py-4 transition"
+              >
+                Call +353 87 438 6157
               </a>
             </div>
           </div>
@@ -700,6 +741,30 @@ export default function PaintBoothPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#edf2ee] text-black">
+        <div className="max-w-7xl mx-auto px-6 py-14">
+          <h2 className="text-2xl md:text-3xl font-bold text-center">
+            Complete the Air Supply for Your Spray Booth
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+            {[
+              ["Refrigerated Air Dryers", "/products/air-dryers/refrigerated"],
+              ["Desiccant Air Dryers", "/products/air-dryers/adsorption"],
+              ["Compressed Air Filters", "/products/filtration"],
+              ["Compressed Air Treatment", "/compressed-air-treatment-ireland"],
+            ].map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                className="border border-gray-400 bg-white hover:border-green-600 p-4 text-center font-semibold hover:text-green-700 transition"
+              >
+                {label} →
+              </Link>
+            ))}
           </div>
         </div>
       </section>

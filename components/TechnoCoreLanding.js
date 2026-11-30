@@ -99,6 +99,8 @@ export default function TechnoCoreLanding() {
     { label: "Filtration", href: "/products/filtration" },
     { label: "Chillers", href: "/products/chillers" },
     { label: "Paint Booth Air Preparation", href: "/products/paint-booth" },
+    { label: "Air Quality Monitoring", href: "/products/air-quality-monitoring" },
+    { label: "Medical & Breathing Air", href: "/products/medical-breathing-air-treatment" },
   ];
 
   const footerCompany = [

@@ -11,6 +11,8 @@ const productLinks = [
   { label: "Nitrogen Generators", href: "/products/nitrogen" },
   { label: "Oxygen Generators", href: "/products/oxygen" },
   { label: "Industrial Chillers", href: "/products/chillers" },
+  { label: "Air Quality Monitoring", href: "/products/air-quality-monitoring" },
+  { label: "Medical & Breathing Air", href: "/products/medical-breathing-air-treatment" },
   { label: "All Products", href: "/products" },
 ];
 const solutionLinks = [
@@ -49,12 +51,26 @@ export default function SiteHeader() {
     <nav className={`${home ? "fixed" : "sticky"} top-0 left-0 right-0 z-50 border-b border-white/10 bg-black/95 backdrop-blur-xl text-white`} aria-label="Main navigation">
       <div className="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between gap-3">
         <Link href="/" onClick={closeAll} className="flex items-center gap-3 shrink-0">
-          <span className="relative w-[58px] h-[58px] shrink-0"><Image src="/logo.png" alt="TechnoCore logo" fill sizes="58px" priority className="object-contain" /></span>
-          <span className="leading-none whitespace-nowrap">
-            <span className="block text-[23px] xl:text-[25px] font-bold tracking-tight">TechnoCore</span>
-            <span className="hidden sm:block text-[10px] uppercase tracking-[0.20em] text-gray-400 mt-1.5">Industrial Engineering</span>
-          </span>
-        </Link>
+  <span className="relative w-[76px] h-[64px] shrink-0 overflow-hidden">
+    <Image
+      src="/logo.png"
+      alt="TechnoCore logo"
+      width={132}
+      height={132}
+      priority
+      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[114px] h-[114px] max-w-none object-contain"
+    />
+  </span>
+
+  <span className="leading-none whitespace-nowrap">
+    <span className="block text-[23px] xl:text-[25px] font-bold tracking-tight">
+      TechnoCore
+    </span>
+    <span className="hidden sm:block text-[10px] uppercase tracking-[0.20em] text-gray-400 mt-1.5">
+      Industrial Engineering
+    </span>
+  </span>
+</Link>
         <div className="hidden lg:flex items-center gap-3 xl:gap-5 text-sm font-medium text-gray-200">
           {menus.map(menu => (
             <div key={menu.label} className="relative group" onMouseEnter={() => setDesktopOpen(menu.label)} onMouseLeave={() => setDesktopOpen(null)}>

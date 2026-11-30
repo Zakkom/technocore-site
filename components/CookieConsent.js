@@ -74,7 +74,7 @@ export default function CookieConsent() {
       )}
 
       {!consent && (
-        <div className="fixed inset-x-0 bottom-0 z-[100] p-4">
+        <div className="fixed inset-x-0 bottom-0 z-[100] p-4" data-nosnippet>
           <div className="max-w-5xl mx-auto bg-gray-900 border border-green-500 rounded-xl shadow-2xl p-5">
             <div className="flex flex-col lg:flex-row lg:items-center gap-5">
               <div className="flex-1">
@@ -122,7 +122,7 @@ export default function CookieConsent() {
       )}
 
       {settingsOpen && (
-        <div className="fixed inset-0 z-[110] bg-black/80 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] bg-black/80 flex items-center justify-center p-4" data-nosnippet>
           <div className="w-full max-w-lg bg-gray-900 border border-green-500 rounded-xl p-6">
             <h2 className="text-2xl font-bold text-white">Cookie Settings</h2>
 
