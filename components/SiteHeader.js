@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 
 const productLinks = [
+  { label: "Air Compressors", href: "/products/compressors" },
   { label: "Air Dryers", href: "/products/air-dryers" },
   { label: "Refrigerated Air Dryers", href: "/products/air-dryers/refrigerated" },
   { label: "Desiccant Air Dryers", href: "/products/air-dryers/adsorption" },
