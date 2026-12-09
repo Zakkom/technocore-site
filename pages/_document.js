@@ -6,6 +6,9 @@ export default function Document() {
       <Head>
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <meta name="theme-color" content="#000000" />
+        <meta property="og:site_name" content="TechnoCore" />
+        <meta property="og:locale" content="en_IE" />
+        <meta property="og:image:alt" content="TechnoCore - industrial compressed air and gas systems in Ireland" />
         {/*
           No generic <meta name="description"> here on purpose.
           Each page sets its own unique description via next/head in its
@@ -20,14 +23,18 @@ export default function Document() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
+              "@id": "https://www.technocore.ie/#organization",
               "name": "TechnoCore",
+              "legalName": "TechnoCore Limited",
+              "alternateName": "TechnoCore Industrial Engineering",
               "url": "https://www.technocore.ie",
+              "foundingDate": "2025-06-20",
               "logo": "https://www.technocore.ie/logo.png",
               "image": "https://www.technocore.ie/images/preview.jpg",
               "email": "sales@technocore.ie",
               "telephone": "+353874386157",
               "description":
-                "TechnoCore — Industrial Gas Solutions in Ireland. Distributor of nitrogen and oxygen generators, dryers, chillers, and compressed air systems.",
+                "TechnoCore is an Irish industrial engineering company supplying compressed air systems, air compressors, dryers, filtration, nitrogen and oxygen generators and chillers across Ireland.",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "37 Haven Green",
@@ -36,6 +43,15 @@ export default function Document() {
                 "postalCode": "A63 E7P4",
                 "addressCountry": "IE"
               },
+              "knowsAbout": [
+                "Compressed air systems",
+                "Air compressors",
+                "Compressed air dryers",
+                "Compressed air filtration",
+                "Nitrogen generators",
+                "Oxygen generators",
+                "Industrial chillers"
+              ],
               "sameAs": [
                 "https://www.linkedin.com/company/technocore-ireland",
                 "https://www.instagram.com/technocore.ie",
