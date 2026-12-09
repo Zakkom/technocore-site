@@ -11,6 +11,10 @@ import SiteHeader from "./SiteHeader";
 const solutions = [
   { label: "Nitrogen Generation", href: "/products/nitrogen" },
   { label: "Oxygen Generation", href: "/products/oxygen" },
+  { label: "Air Compressors", href: "/products/compressors" },
+  { label: "Piston Compressors", href: "/products/compressors/piston" },
+  { label: "Screw Compressors", href: "/products/compressors/screw" },
+  { label: "Oil-Free Compressors", href: "/products/compressors/oil-free" },
   { label: "Air Dryers", href: "/products/air-dryers" },
   { label: "Refrigerated Air Dryers", href: "/products/air-dryers/refrigerated" },
   { label: "Desiccant Air Dryers", href: "/products/air-dryers/adsorption" },
@@ -43,26 +47,7 @@ export default function SiteLayout({ children }) {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-left">
             <div>
-              <Link href="/" className="flex items-center gap-3 mb-4">
-  <span className="relative w-[76px] h-[64px] shrink-0 overflow-hidden">
-    <Image
-      src="/logo.png"
-      alt="TechnoCore logo"
-      width={132}
-      height={132}
-      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[114px] h-[114px] max-w-none object-contain"
-    />
-  </span>
-
-  <span className="leading-none">
-    <span className="block text-white text-[25px] font-bold tracking-tight">
-      TechnoCore
-    </span>
-    <span className="block text-[10px] uppercase tracking-[0.15em] text-gray-400 mt-1.5">
-      Industrial Engineering
-    </span>
-  </span>
-</Link>
+              <span className="text-white font-semibold">TechnoCore</span>
               <p className="mt-2 text-gray-400">
                 Industrial compressed air, gas generation, filtration,
                 cooling and engineered utility systems in Ireland.
