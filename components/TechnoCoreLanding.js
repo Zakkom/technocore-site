@@ -133,7 +133,7 @@ export default function TechnoCoreLanding() {
       <SiteHeader />
 
       {/* HERO */}
-      <section className="relative min-h-[760px] lg:min-h-[800px] flex items-center pt-[76px]">
+      <section className="relative min-h-[760px] lg:min-h-[800px] flex items-center pt-[76px] lg:pt-[96px]">
         <div className="absolute inset-0">
           <Image
             src="/images/nitrogen-hero.png"

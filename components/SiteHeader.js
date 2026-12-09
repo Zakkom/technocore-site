@@ -53,11 +53,11 @@ export default function SiteHeader() {
   const closeAll = () => { setMobileOpen(false); setMobileSection(null); setDesktopOpen(null); };
   return (
     <nav className={`${home ? "fixed" : "sticky"} top-0 left-0 right-0 z-50 border-b border-white/10 bg-black/95 backdrop-blur-xl text-white`} aria-label="Main navigation">
-      <div className="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between gap-3">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] lg:h-[96px] flex items-center justify-between gap-3">
         <Link href="/" onClick={closeAll} className="flex items-center gap-3 shrink-0">
-          <span className="relative w-[58px] h-[58px] shrink-0"><Image src="/logo.png" alt="TechnoCore logo" fill sizes="58px" priority className="object-contain" /></span>
+          <span className="relative w-[60px] h-[60px] lg:w-[84px] lg:h-[84px] shrink-0"><Image src="/logo.png" alt="TechnoCore logo" fill sizes="(min-width: 1024px) 84px, 60px" priority className="object-contain" /></span>
           <span className="leading-none whitespace-nowrap">
-            <span className="block text-[23px] xl:text-[25px] font-bold tracking-tight">TechnoCore</span>
+            <span className="block text-[23px] xl:text-[28px] font-bold tracking-tight">TechnoCore</span>
             <span className="hidden sm:block text-[10px] uppercase tracking-[0.20em] text-gray-400 mt-1.5">Industrial Engineering</span>
           </span>
         </Link>
