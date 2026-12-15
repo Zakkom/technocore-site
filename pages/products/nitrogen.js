@@ -125,7 +125,7 @@ const faqs = [
     a: "In many applications, yes. The technical and financial suitability depends on nitrogen consumption, operating hours, required purity, pressure and current gas supply costs.",
   },
   {
-    q: "How much does a nitrogen generator cost?",
+    q: "How much does an industrial nitrogen generator cost in Ireland?",
     a: "Pricing depends on required flow rate, purity, operating pressure and system configuration (standalone generator, skid package or containerised unit). Send us your current nitrogen consumption and required purity and we can provide a system proposal with pricing for your application.",
   },
   {
@@ -139,6 +139,10 @@ const faqs = [
   {
     q: "What compressed air quality does a PSA nitrogen generator need?",
     a: "Feed-air quality depends on the selected generator and its manufacturer's requirements. Dryers and filtration are selected to control moisture, oil and particles; TechnoCore can specify the complete air preparation package alongside the nitrogen generator.",
+  },
+  {
+    q: "Is TechnoCore a nitrogen generator manufacturer?",
+    a: "TechnoCore is an Irish supplier and system integrator. We supply OMEGA AIR N-GEN PSA nitrogen generators and engineer the surrounding compressed air, treatment, storage and installation, so you deal with one company for sizing, quotation and delivery.",
   },
   {
     q: "Can the system be installed outdoors?",
@@ -181,6 +185,16 @@ const serviceJsonLd = {
   url: "https://www.technocore.ie/products/nitrogen",
 };
 
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.technocore.ie/" },
+    { "@type": "ListItem", position: 2, name: "Products", item: "https://www.technocore.ie/products" },
+    { "@type": "ListItem", position: 3, name: "Nitrogen Generators", item: "https://www.technocore.ie/products/nitrogen" },
+  ],
+};
+
 function NitrogenQuoteLink({ children = "Request a Quote", className = "" }) {
   return (
     <Link
@@ -197,12 +211,12 @@ export default function NitrogenPage() {
     <SiteLayout>
       <Head>
         <title>
-          Nitrogen Generators Ireland | PSA & On-Site N₂ | TechnoCore
+          Nitrogen Generators Ireland | PSA & Membrane N₂ | TechnoCore
         </title>
 
         <meta
           name="description"
-          content="Nitrogen generators in Ireland: PSA and membrane systems for laser cutting, food and industry. Custom sizing, complete packages and quotations from TechnoCore."
+          content="Industrial nitrogen generators in Ireland: PSA and membrane systems, purity up to 99.999% N₂, complete skids and containerised units. Send your flow and purity for a quotation."
         />
 
         <link
@@ -214,11 +228,11 @@ export default function NitrogenPage() {
         <meta property="og:type" content="website" />
         <meta
           property="og:title"
-          content="Nitrogen Generators Ireland | PSA & On-Site N₂ | TechnoCore"
+          content="Nitrogen Generators Ireland | PSA & Membrane N₂ | TechnoCore"
         />
         <meta
           property="og:description"
-          content="Nitrogen generators in Ireland: PSA and membrane systems for laser cutting, food and industry. Custom sizing, complete packages and quotations from TechnoCore."
+          content="Industrial nitrogen generators in Ireland: PSA and membrane systems, purity up to 99.999% N₂, complete skids and containerised units. Send your flow and purity for a quotation."
         />
         <meta
           property="og:url"
@@ -233,11 +247,11 @@ export default function NitrogenPage() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Nitrogen Generators Ireland | PSA & On-Site N₂ | TechnoCore"
+          content="Nitrogen Generators Ireland | PSA & Membrane N₂ | TechnoCore"
         />
         <meta
           name="twitter:description"
-          content="PSA and membrane nitrogen generators in Ireland. Custom on-site N₂ systems, skid packages and containerised solutions. Request a quotation."
+          content="Industrial PSA and membrane nitrogen generators in Ireland, purity up to 99.999% N₂. On-site N₂ skids and containerised systems. Request a quotation."
         />
         <meta
           name="twitter:image"
@@ -252,6 +266,11 @@ export default function NitrogenPage() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
         />
       </Head>
 
@@ -284,9 +303,10 @@ export default function NitrogenPage() {
             <p className="text-gray-200 text-lg md:text-xl leading-relaxed mt-6 max-w-2xl">
               Generate nitrogen directly at your facility and reduce dependence
               on cylinders, bundles and bulk liquid nitrogen deliveries.
-              TechnoCore supplies engineered PSA nitrogen generators and membrane nitrogen systems,
-              with purity up to 99.999% N2, for industrial applications across
-              Ireland.
+              TechnoCore supplies industrial nitrogen generators for Irish
+              manufacturers: engineered PSA nitrogen generators and membrane
+              nitrogen gas generators with purity up to 99.999% N2, from a
+              standalone unit to a complete skid or containerised system.
             </p>
 
             <div className="flex flex-wrap gap-4 mt-8">
@@ -331,9 +351,11 @@ export default function NitrogenPage() {
             <p className="text-gray-400 mt-4 leading-relaxed">
               TechnoCore supplies the OMEGA AIR N-GEN PSA nitrogen generator
               range across Ireland, from compact single units to large
-              industrial installations. We also help size complete on-site nitrogen
-              generation systems for laser cutting, food processing and other
-              industrial applications, including compressed air treatment and storage.
+              industrial installations. We also size complete nitrogen generation
+              systems for laser cutting, food processing and other industrial
+              applications, including compressed air treatment and storage.
+              Send your required flow, purity and pressure and we will propose
+              a suitable nitrogen generator and a project price.
             </p>
           </div>
 
@@ -468,8 +490,6 @@ export default function NitrogenPage() {
               </ul>
 
               <NitrogenQuoteLink className="mt-6">Request Membrane System Quote</NitrogenQuoteLink>
-
-              <NitrogenQuoteLink className="mt-6">Request PSA Generator Quote</NitrogenQuoteLink>
 
               <p className="text-green-400 font-semibold mt-7">
                 Typical applications
@@ -1001,8 +1021,67 @@ export default function NitrogenPage() {
               >
                 Explore Industrial Air Dryers →
               </Link>
+              <p className="mt-6 text-gray-300">
+                Related equipment for a complete nitrogen installation:
+              </p>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 mt-2">
+                <Link href="/products/compressors" className="text-green-400 hover:text-green-300 font-semibold">
+                  Air Compressors →
+                </Link>
+                <Link href="/products/filtration" className="text-green-400 hover:text-green-300 font-semibold">
+                  Compressed Air Filtration →
+                </Link>
+                <Link href="/products/oxygen" className="text-green-400 hover:text-green-300 font-semibold">
+                  Oxygen Generators →
+                </Link>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* PRICE */}
+      <section id="nitrogen-generator-price" className="bg-black py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-green-400 uppercase tracking-wider font-semibold text-sm">
+            Nitrogen Generator Price
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-bold mt-3">
+            What Determines the Price of an Industrial Nitrogen Generator
+          </h2>
+
+          <p className="text-gray-300 mt-5 leading-relaxed max-w-3xl">
+            There is no single list price: a nitrogen generator is sized around
+            your process, so the cost follows the technical requirement. These
+            are the factors that move the price most, and the information we
+            need to quote.
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-5 mt-10">
+            {[
+              ["Flow rate", "Higher Nm³/h means larger vessels and more compressed air."],
+              ["Nitrogen purity", "Higher purity needs more air per m³ of nitrogen, so the generator and compressor are larger."],
+              ["Outlet pressure", "Process pressure above the generator output may need a nitrogen booster."],
+              ["Compressed air supply", "Existing compressor capacity, dryer and filtration can reduce the scope, or must be added."],
+              ["Configuration", "Standalone generator, complete skid or containerised outdoor station."],
+              ["Options", "Analysers, flow meters, receivers, sterile filters and cylinder filling."],
+            ].map(([title, text]) => (
+              <div key={title} className="border border-gray-800 bg-[#081115] rounded-xl p-6">
+                <p className="text-green-400 font-semibold">{title}</p>
+                <p className="text-gray-400 mt-2 leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-gray-300 mt-8 leading-relaxed max-w-3xl">
+            Compare this with your current cost of cylinders, bundles or liquid
+            nitrogen deliveries: for steady consumption an on-site generator is
+            often assessed on payback time. Send us your annual nitrogen spend
+            and we will include that comparison in the proposal.
+          </p>
+
+          <NitrogenQuoteLink className="mt-6">Get a Nitrogen Generator Price</NitrogenQuoteLink>
         </div>
       </section>
 
