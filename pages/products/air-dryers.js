@@ -41,6 +41,18 @@ const faqs = [
     a: "Yes. TechnoCore supplies compressed air dryers for customers across Ireland. Share your compressor flow, operating pressure, inlet and ambient temperatures, and intended application to request a suitable quotation.",
   },
   {
+    q: "What is a refrigerated air dryer?",
+    a: "A refrigerated air dryer cools compressed air to around +3°C so water vapour condenses and is drained. It is the standard, energy-efficient choice for general industrial compressed air where a pressure dew point of +3°C is sufficient.",
+  },
+  {
+    q: "What is a desiccant air dryer?",
+    a: "A desiccant (adsorption) air dryer passes compressed air through a desiccant bed that adsorbs water vapour, reaching pressure dew points of −40°C or lower. Two towers alternate between drying and regeneration, which makes it suitable for pharmaceutical, food, electronics and other critical process air.",
+  },
+  {
+    q: "Do you supply air dryers outside Dublin, for example Wicklow, Kildare, Carlow or Waterford?",
+    a: "Yes. TechnoCore supplies industrial compressed air dryers throughout Ireland, including Wicklow, Kildare, Carlow, Kilkenny, Laois, Tipperary, Waterford and Wexford. Send your compressor details and site location for a quotation.",
+  },
+  {
     q: "Do I need filters before and after the dryer?",
     a: "Filtration requirements depend on the dryer technology and the required air quality. Pre-filtration and final filtration are often important parts of a complete compressed air treatment system.",
   },
@@ -160,17 +172,17 @@ export default function AirDryersPage() {
   return (
     <SiteLayout>
       <Head>
-        <title>Compressed Air Dryers Ireland | OMEGA AIR Range | TechnoCore</title>
+        <title>Compressed Air Dryers Ireland | Desiccant & Refrigerated | TechnoCore</title>
 
         <meta
           name="description"
-          content="Compressed air dryers in Ireland: refrigerated (+3°C), desiccant (−40°C) and membrane. Compare technologies, get sizing help and a quote from TechnoCore."
+          content="Industrial compressed air dryers in Ireland: refrigerated (+3°C), desiccant (−40°C), membrane and heat-regenerated. Compare ranges and send your compressor flow for a sized quotation."
         />
 
         <link rel="canonical" href={`https://www.technocore.ie${PATH}`} />
 
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Compressed Air Dryers Ireland | TechnoCore" />
+        <meta property="og:title" content="Compressed Air Dryers Ireland | Desiccant & Refrigerated | TechnoCore" />
         <meta
           property="og:description"
           content="Refrigerated, adsorption, membrane, heat-regenerated and specialist compressed air dryer solutions engineered for industrial applications in Ireland."
@@ -179,7 +191,7 @@ export default function AirDryersPage() {
         <meta property="og:image" content="https://www.technocore.ie/images/air-dryers-hero.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Compressed Air Dryers Ireland | TechnoCore" />
+        <meta name="twitter:title" content="Compressed Air Dryers Ireland | Desiccant & Refrigerated | TechnoCore" />
         <meta
           name="twitter:description"
           content="Refrigerated, adsorption, membrane and heat-regenerated compressed air dryer solutions engineered for industrial applications in Ireland."
@@ -218,10 +230,11 @@ export default function AirDryersPage() {
             </h1>
 
             <p className="text-gray-200 text-lg md:text-xl leading-relaxed mt-7 max-w-2xl">
-              Refrigerated (+3°C), desiccant / adsorption (−40°C), membrane and
-              heat-regenerated air dryers for Irish businesses. Get a dryer
-              sized to your compressor flow, pressure, inlet temperature and
-              required pressure dew point.
+              Industrial air dryers for Irish manufacturers: refrigerated
+              (+3°C), desiccant / adsorption (−40°C), membrane and
+              heat-regenerated compressed air dryers. Send your compressor flow,
+              pressure, inlet temperature and required pressure dew point and
+              we will size the right dryer.
             </p>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-9 max-w-2xl">
@@ -286,6 +299,14 @@ export default function AirDryersPage() {
                 contamination, pneumatic equipment problems and unplanned
                 maintenance while supporting stable air quality throughout the
                 process.
+              </p>
+              <p>
+                An industrial air dryer is selected for the compressor it
+                serves. If you are replacing or adding a compressor, see our{" "}
+                <Link href="/products/compressors" className="text-green-700 underline">
+                  air compressors
+                </Link>{" "}
+                and size the dryer to the same flow and pressure.
               </p>
               <p>
                 TechnoCore supplies and sizes{" "}
@@ -684,6 +705,15 @@ export default function AirDryersPage() {
               </div>
             ))}
           </div>
+
+          <p className="text-gray-400 text-center mt-8">
+            Related:{" "}
+            <Link href="/products/compressors" className="text-green-400 underline">air compressors</Link>
+            {" · "}
+            <Link href="/products/filtration" className="text-green-400 underline">compressed air filtration</Link>
+            {" · "}
+            <Link href="/products/nitrogen" className="text-green-400 underline">nitrogen generators</Link>
+          </p>
 
           <div className="text-center mt-10">
             <Link
