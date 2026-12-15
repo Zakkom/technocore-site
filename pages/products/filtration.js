@@ -295,10 +295,10 @@ export default function FiltrationPage() {
               fill
               priority
               sizes="100vw"
-              className="object-cover object-center opacity-75 brightness-110"
+              className="object-cover object-center opacity-60"
             />
 
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/10" />
           </div>
 
           <div className="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
