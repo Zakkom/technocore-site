@@ -65,6 +65,26 @@ export default function ChillersPage() {
         "OMEGA AIR offers compact industrial water chillers from around 1 kW and larger industrial ranges extending into hundreds of kilowatts and beyond, depending on the selected series and configuration.",
     },
     {
+      question: "What is an industrial process chiller?",
+      answer:
+        "An industrial process chiller removes heat from machinery or a production process through a closed circuit of chilled water or water-glycol. The heat is rejected by the refrigeration system to the air or to a cooling-water circuit, so the process stays at a stable temperature.",
+    },
+    {
+      question: "Should I choose an air-cooled or water-cooled chiller?",
+      answer:
+        "Air-cooled chillers are simpler to install because they need no cooling-water supply. Water-cooled chillers suit larger loads, enclosed plant rooms or sites where cooling water is available. Ambient temperature, space and cooling load decide the better option.",
+    },
+    {
+      question: "Do you supply small chillers, for example 2.5 kW or 10 kW?",
+      answer:
+        "Yes. The compact OMEGA AIR OBE / OBS range covers roughly 1 to 25 kW, which includes small laser, machine and laboratory cooling loads. The exact model depends on cooling load, temperatures and fluid, so send us your process data.",
+    },
+    {
+      question: "Do you supply industrial chillers throughout Ireland?",
+      answer:
+        "Yes. TechnoCore supplies industrial water chillers and process cooling systems across Ireland, with selection, installation coordination and technical support.",
+    },
+    {
       question: "Can chillers operate outdoors?",
       answer:
         "Selected industrial air-cooled chiller ranges are designed for demanding ambient conditions. Final suitability depends on the model, required cooling duty and installation environment.",
@@ -117,16 +137,26 @@ export default function ChillersPage() {
     url: "https://www.technocore.ie/products/chillers",
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.technocore.ie/" },
+      { "@type": "ListItem", position: 2, name: "Products", item: "https://www.technocore.ie/products" },
+      { "@type": "ListItem", position: 3, name: "Industrial Chillers", item: "https://www.technocore.ie/products/chillers" },
+    ],
+  };
+
   return (
     <SiteLayout>
       <Head>
         <title>
-          Industrial Chillers Ireland | Process Cooling Systems | TechnoCore
+          Industrial Water Chillers Ireland | Process Cooling | TechnoCore
         </title>
 
         <meta
           name="description"
-          content="Industrial process chillers in Ireland for laser cutting, plastics, machinery and manufacturing. TechnoCore supplies OMEGA AIR process cooling systems with engineering, installation and technical support."
+          content="Industrial water chillers and process cooling systems in Ireland, from compact 1 kW units to large industrial installations. Air-cooled, water-cooled and glycol options for laser, plastics and machinery. Send your cooling load for a quote."
         />
 
         <meta
@@ -143,7 +173,7 @@ export default function ChillersPage() {
 
         <meta
           property="og:title"
-          content="Industrial Chillers Ireland | Process Cooling Systems | TechnoCore"
+          content="Industrial Water Chillers Ireland | Process Cooling | TechnoCore"
         />
 
         <meta
@@ -168,7 +198,7 @@ export default function ChillersPage() {
 
         <meta
           name="twitter:title"
-          content="Industrial Chillers Ireland | Process Cooling Systems | TechnoCore"
+          content="Industrial Water Chillers Ireland | Process Cooling | TechnoCore"
         />
 
         <meta
@@ -192,6 +222,13 @@ export default function ChillersPage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(serviceSchema),
+          }}
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
           }}
         />
       </Head>
@@ -224,9 +261,11 @@ export default function ChillersPage() {
             </h1>
 
             <p className="text-lg text-gray-200 leading-relaxed mt-7 max-w-xl">
-              Reliable process cooling for manufacturing, laser systems,
-              machinery and industrial applications. TechnoCore supplies and
-              supports OMEGA AIR chiller systems across Ireland.
+              Industrial water chillers and process cooling systems for
+              manufacturing, laser systems, machinery and technical
+              applications. TechnoCore supplies and supports OMEGA AIR chiller
+              systems across Ireland. Send your cooling load and process
+              temperature and we will select the chiller.
             </p>
 
             <div className="flex flex-wrap gap-x-7 gap-y-5 mt-8">
@@ -610,6 +649,19 @@ export default function ChillersPage() {
                 with the process. TechnoCore can support equipment selection,
                 hydraulic configuration, installation, commissioning and
                 service.
+              </p>
+
+              <p className="text-gray-700 leading-relaxed mt-4">
+                Laser cutting and many production lines need more than a
+                chiller: see our{" "}
+                <Link href="/products/nitrogen" className="text-green-800 underline">
+                  nitrogen generators
+                </Link>{" "}
+                and{" "}
+                <Link href="/products/compressors" className="text-green-800 underline">
+                  air compressors
+                </Link>{" "}
+                for the complete utility package.
               </p>
 
               <Link

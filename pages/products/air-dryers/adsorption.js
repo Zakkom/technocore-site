@@ -35,6 +35,14 @@ const faqs = [
     a: "Adsorption systems normally require appropriate inlet oil/aerosol removal and downstream particulate filtration. The exact filtration grade, included filter housings and element specification must be checked for each model.",
   },
   {
+    q: "When should I choose a desiccant dryer instead of a refrigerated dryer?",
+    a: "Choose a desiccant dryer when your process needs a pressure dew point below +3°C, for example −40°C, or when air lines pass through cold areas where condensate could freeze. A refrigerated dryer is normally enough for general industrial air inside a heated building and costs less to run.",
+  },
+  {
+    q: "Do you supply desiccant air dryers in Wicklow, Kildare, Carlow or Waterford?",
+    a: "Yes. TechnoCore supplies industrial desiccant air dryers throughout Ireland, including Wicklow, Kildare, Carlow, Kilkenny, Laois, Tipperary, Waterford and Wexford. Send your compressor details and site location for a quotation.",
+  },
+  {
     q: "Can I buy a desiccant air dryer in Ireland from TechnoCore?",
     a: "Yes. TechnoCore supplies desiccant air dryers across Ireland. Send your compressor flow, pressure, inlet temperature and required dew point through the contact page for a quotation.",
   },
@@ -76,11 +84,11 @@ export default function AdsorptionDryersPage() {
         <title>Desiccant Air Dryers Ireland | −40°C Adsorption Dryers | TechnoCore</title>
         <meta
           name="description"
-          content="Desiccant (adsorption) compressed air dryers in Ireland: heatless A-DRY and heat-regenerated HPR-DRY BP, −40°C dew point, 6–21,100 m³/h. Sizing and quotes from TechnoCore."
+          content="Industrial desiccant (adsorption) air dryers in Ireland: heatless A-DRY, blower and heat-regenerated HPR-DRY BP, −40°C dew point, 6–21,100 m³/h. Send your compressor flow for a sized quote."
         />
         <link rel="canonical" href={`https://www.technocore.ie${PATH}`} />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Desiccant Air Dryers Ireland | TechnoCore" />
+        <meta property="og:title" content="Desiccant Air Dryers Ireland | −40°C Adsorption Dryers | TechnoCore" />
         <meta
           property="og:description"
           content="OMEGA AIR heatless, blower-regenerated and specialist adsorption dryers supplied across Ireland."
@@ -88,6 +96,12 @@ export default function AdsorptionDryersPage() {
         <meta property="og:url" content={`https://www.technocore.ie${PATH}`} />
         <meta property="og:image" content="https://www.technocore.ie/images/dryer-adsorption.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Desiccant Air Dryers Ireland | −40°C Adsorption Dryers | TechnoCore" />
+        <meta
+          name="twitter:description"
+          content="OMEGA AIR heatless, blower-regenerated and specialist adsorption dryers supplied across Ireland."
+        />
+        <meta name="twitter:image" content="https://www.technocore.ie/images/dryer-adsorption.jpg" />
         <script key="ld-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(faqs)) }} />
         <script key="ld-service" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
         <script
@@ -114,10 +128,11 @@ export default function AdsorptionDryersPage() {
             </h1>
 
             <p className="text-gray-300 text-lg md:text-xl leading-relaxed mt-6 max-w-xl">
-              OMEGA AIR heatless, blower-regenerated and specialist adsorption dryers
-              for low pressure dew points, including −40°C solutions.
-              Compare A-DRY, B-DRY, X-DRY, R-DRY, HPR-DRY and COM-DRY
-              systems, sized to your compressor and process.
+              Industrial desiccant air dryers (adsorption dryers) for low
+              pressure dew points, including −40°C: OMEGA AIR heatless,
+              blower-regenerated and specialist dryers. Compare A-DRY, B-DRY,
+              X-DRY, R-DRY, HPR-DRY and COM-DRY systems, sized to your
+              compressor and process.
             </p>
 
             <QuoteButton dark label="Request Adsorption Dryer Quote" />
@@ -157,6 +172,19 @@ export default function AdsorptionDryersPage() {
             <p className="text-gray-700 text-lg leading-relaxed mt-4">
               How the desiccant is regenerated is what separates the two dryer
               families below.
+            </p>
+
+            <p className="text-gray-700 text-lg leading-relaxed mt-4">
+              A desiccant dryer is sized to the air flow of the compressor it
+              serves (see our{" "}
+              <Link href="/products/compressors" className="text-green-700 underline">
+                air compressors
+              </Link>
+              ) and is also used to condition feed air for{" "}
+              <Link href="/products/nitrogen" className="text-green-700 underline">
+                nitrogen generators
+              </Link>
+              .
             </p>
           </div>
 

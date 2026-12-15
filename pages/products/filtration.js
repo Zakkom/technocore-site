@@ -44,6 +44,22 @@ const faqs = [
     a: "Adsorption dryers need a super-fine coalescing pre-filter upstream and a dust filter on the outlet, and membrane dryers need a super-fine coalescing filter upstream. Refrigerated dryers are normally protected by a coalescing filter, with final filtration chosen for the application.",
   },
   {
+    q: "Which air compressor filter do I need?",
+    a: "It depends on the compressor type (oil-lubricated or oil-free), the dryer, flow, operating pressure and the air quality your application needs. Oil-lubricated compressors normally need a coalescing filter, and a particulate or carbon stage may follow. Send your compressor, flow and pressure and we will specify the filtration.",
+  },
+  {
+    q: "Do you supply replacement filter elements for air dryers and compressors?",
+    a: "Yes. We can identify and supply replacement elements for compressed air filters and dryer filtration. Send the manufacturer, housing model, element or part number and, if unknown, photographs of the housing and its label.",
+  },
+  {
+    q: "What is gas phase filtration?",
+    a: "Gas phase filtration removes vapours, odours and some gaseous contaminants using adsorbent media such as activated carbon. In compressed air it is used where oil vapour or odour must be reduced, after the liquid water and oil aerosols have been removed upstream.",
+  },
+  {
+    q: "Which ISO 8573-1 class do I need for my application?",
+    a: "The class is set by the process: general workshop air needs far less than food, pharmaceutical or electronics applications. ISO 8573-1 defines separate classes for particles, water and oil. Tell us the application and any customer or standards requirement and we will configure the filtration to suit.",
+  },
+  {
     q: "Which compressed air filters are suitable for spray painting?",
     a: "Spray painting typically needs control of liquid water, oil aerosols and, where required, oil vapour. The filtration stages and dryer should be selected for the compressor, spray equipment and coating manufacturer's air quality requirements.",
   },
@@ -204,12 +220,12 @@ export default function FiltrationPage() {
     <SiteLayout>
       <Head>
         <title>
-          Industrial Compressed Air Filters Ireland | TechnoCore
+          Industrial Air Filters Ireland | Compressed Air Filtration | TechnoCore
         </title>
 
         <meta
           name="description"
-          content="Industrial compressed air filters in Ireland: coalescing, particulate and activated carbon filters, water separators and replacement elements. Get a quote."
+          content="Industrial air filters for compressed air in Ireland: coalescing, particulate and activated carbon filters, water separators and replacement filter elements to ISO 8573-1 classes. Get a quote."
         />
 
         <link
@@ -221,7 +237,7 @@ export default function FiltrationPage() {
         <meta property="og:type" content="website" />
         <meta
           property="og:title"
-          content="Compressed Air Filters Ireland | Industrial Filtration | TechnoCore"
+          content="Industrial Air Filters Ireland | Compressed Air Filtration | TechnoCore"
         />
         <meta
           property="og:description"
@@ -240,7 +256,7 @@ export default function FiltrationPage() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Compressed Air Filters Ireland | Industrial Filtration | TechnoCore"
+          content="Industrial Air Filters Ireland | Compressed Air Filtration | TechnoCore"
         />
         <meta
           name="twitter:description"
@@ -306,9 +322,11 @@ export default function FiltrationPage() {
               </h2>
 
               <p className="text-gray-200 text-lg leading-relaxed mt-6 max-w-2xl">
-                TechnoCore supplies compressed air filters and filtration systems across
-                Ireland, including water separators, coalescing oil-removal filters,
-                particulate filters, activated carbon filters and replacement elements.
+                TechnoCore supplies industrial air filters and compressed air
+                filtration systems across Ireland, including air compressor
+                filters, water separators, coalescing oil-removal filters,
+                particulate filters, activated carbon filters and replacement
+                filter elements.
                 We help workshops and industrial facilities control water, oil and
                 particle contamination in their compressed air supply.
               </p>
@@ -822,8 +840,9 @@ export default function FiltrationPage() {
           <h2 className="text-2xl md:text-3xl font-bold text-center">
             Related Compressed Air Equipment
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">
             {[
+              ["Air Compressors", "/products/compressors"],
               ["Compressed Air Dryers", "/products/air-dryers"],
               ["Paint Booth Air Preparation", "/products/paint-booth"],
               ["Compressed Air Treatment", "/compressed-air-treatment-ireland"],

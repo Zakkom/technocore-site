@@ -35,6 +35,18 @@ const faqs = [
     a: "Compressor or required air flow, operating pressure, maximum inlet air temperature, ambient temperature and the application. With these we can select the correct model and the filtration that goes with it.",
   },
   {
+    q: "Is a refrigerant or refrigeration air dryer the same as a refrigerated air dryer?",
+    a: "Yes. Refrigerated, refrigeration and refrigerant air dryers all describe the same technology: the compressed air is chilled with a refrigeration circuit so moisture condenses and is drained. OMEGA AIR RDL, RDP, RDP W and RDP ES are all refrigerated dryers.",
+  },
+  {
+    q: "Which refrigerated dryer is used with a screw or piston compressor?",
+    a: "Both compressor types normally use a refrigerated dryer sized to the compressor's delivered air flow, operating pressure and inlet temperature. Oil-lubricated compressors also need suitable filtration upstream of the dryer. Send your compressor model or FAD and we will select the dryer and filters.",
+  },
+  {
+    q: "Do you supply refrigerated air dryers in Wicklow, Kildare, Carlow or Waterford?",
+    a: "Yes. TechnoCore supplies industrial refrigerated air dryers throughout Ireland, including Wicklow, Kildare, Carlow, Kilkenny, Laois, Tipperary, Waterford and Wexford. Send your compressor details and site location for a quotation.",
+  },
+  {
     q: "Can I buy a refrigerated air dryer in Ireland from TechnoCore?",
     a: "Yes. TechnoCore supplies refrigerated compressed air dryers to customers across Ireland. Send your compressor details through the contact page for a quotation.",
   },
@@ -81,14 +93,14 @@ export default function RefrigeratedDryersPage() {
   return (
     <SiteLayout>
       <Head>
-        <title>Refrigerated Air Dryers Ireland | OMEGA AIR RDL & RDP | TechnoCore</title>
+        <title>Refrigerated Air Dryers Ireland | RDP & RDL, +3°C | TechnoCore</title>
         <meta
           name="description"
-          content="OMEGA AIR refrigerated air dryers in Ireland: RDL, RDP, RDP W and RDP ES. Compare +3°C and +5°C dryers, models and sizing. Request a TechnoCore quote."
+          content="Industrial refrigerated compressed air dryers in Ireland: OMEGA AIR RDL, RDP, RDP W and RDP ES, +3°C and +5°C, 20–13,200 m³/h. Send your compressor flow for a sized quote."
         />
         <link rel="canonical" href={`https://www.technocore.ie${PATH}`} />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Refrigerated Air Dryers Ireland | TechnoCore" />
+        <meta property="og:title" content="Refrigerated Air Dryers Ireland | RDP & RDL, +3°C | TechnoCore" />
         <meta
           property="og:description"
           content="OMEGA AIR RDL, RDP, RDP W and RDP ES refrigerated compressed air dryers supplied across Ireland."
@@ -96,6 +108,12 @@ export default function RefrigeratedDryersPage() {
         <meta property="og:url" content={`https://www.technocore.ie${PATH}`} />
         <meta property="og:image" content="https://www.technocore.ie/images/dryer-refrigerated.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Refrigerated Air Dryers Ireland | RDP & RDL, +3°C | TechnoCore" />
+        <meta
+          name="twitter:description"
+          content="OMEGA AIR RDL, RDP, RDP W and RDP ES refrigerated compressed air dryers supplied across Ireland."
+        />
+        <meta name="twitter:image" content="https://www.technocore.ie/images/dryer-refrigerated.jpg" />
         <script key="ld-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(faqs)) }} />
         <script key="ld-service" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
         <script
@@ -122,10 +140,11 @@ export default function RefrigeratedDryersPage() {
             </h1>
 
             <p className="text-gray-300 text-lg md:text-xl leading-relaxed mt-6 max-w-xl">
-              Explore OMEGA AIR RDL, RDP, RDP W and RDP ES refrigerated
-              dryers with nominal pressure dew points of +5°C or +3°C. Share
-              your compressor flow and operating conditions for a suitable
-              model and filtration recommendation.
+              Industrial refrigerated compressed air dryers (also called
+              refrigeration or refrigerant air dryers): OMEGA AIR RDL, RDP,
+              RDP W and RDP ES with nominal pressure dew points of +5°C or
+              +3°C. Share your compressor flow and operating conditions for a
+              suitable model and filtration recommendation.
             </p>
 
             <QuoteButton dark label="Request Refrigerated Dryer Quote" />
@@ -236,6 +255,13 @@ export default function RefrigeratedDryersPage() {
             <p className="text-gray-700 text-lg leading-relaxed mt-4">
               If you only know your compressor make, model, horsepower or CFM rating, send us a photo
               of the nameplate and describe your application. We can help identify the missing details.
+            </p>
+            <p className="text-gray-700 text-lg leading-relaxed mt-4">
+              Choosing a new compressor as well? See our{" "}
+              <Link href="/products/compressors" className="text-green-700 underline">
+                air compressors
+              </Link>{" "}
+              and we will size the dryer and filtration to match.
             </p>
             <QuoteButton label="Help Me Size My Air Dryer" />
           </div>

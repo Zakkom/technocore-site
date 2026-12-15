@@ -96,6 +96,16 @@ export default function PaintBoothPage() {
         "Yes. Liquid water, oil aerosols and particles reaching the spray gun can contribute to paint defects such as spitting, fisheyes and poor adhesion. Correct filtration and drying help keep the air supply consistent.",
     },
     {
+      question: "How do I stop water or oil spitting from my spray gun?",
+      answer:
+        "Spitting, fisheyes and cratering are usually caused by liquid water or oil aerosols in the air line. Fit a suitable air dryer upstream, then a water separator and coalescing filter, with an activated carbon stage where required, and a point-of-use filter such as the PP series close to the gun. Drain condensate regularly and replace elements on schedule.",
+    },
+    {
+      question: "Do you supply spray booth exhaust, ceiling or filter pad media?",
+      answer:
+        "This page covers the compressed-air supply to the spray equipment: dryers, water separators, coalescing and carbon filters and point-of-use filters. Booth extraction filters, ceiling filters and filter pads are a different product group and are not listed here.",
+    },
+    {
       question: "Can TechnoCore supply and install air treatment for a spray booth?",
       answer:
         "Yes. TechnoCore can select, supply and, where required, install the air dryer and filtration for a spray booth air supply across Ireland. Send your compressor details and air demand for a quotation.",
@@ -157,12 +167,12 @@ export default function PaintBoothPage() {
     <SiteLayout>
       <Head>
         <title>
-          Spray Booth Air Filters Ireland | TechnoCore
+          Spray Booth Compressed Air Filters Ireland | TechnoCore
         </title>
 
         <meta
           name="description"
-          content="Spray booth compressed air filters in Ireland: PP series air preparation for paint booths, removing water, oil aerosols and fine particles. Get a quote."
+          content="Compressed air filters for spray booths and paint shops in Ireland: PP series point-of-use air preparation that removes water, oil aerosols and fine particles before the spray gun. Get a quote."
         />
 
         <meta name="robots" content="index, follow" />
@@ -174,7 +184,7 @@ export default function PaintBoothPage() {
 
         <meta
           property="og:title"
-          content="Paint Booth Air Filtration Ireland | TechnoCore"
+          content="Spray Booth Compressed Air Filters Ireland | TechnoCore"
         />
 
         <meta
@@ -199,7 +209,7 @@ export default function PaintBoothPage() {
 
         <meta
           name="twitter:title"
-          content="Paint Booth Air Filtration Ireland | TechnoCore"
+          content="Spray Booth Compressed Air Filters Ireland | TechnoCore"
         />
 
         <meta
@@ -275,6 +285,12 @@ export default function PaintBoothPage() {
               Clean air, perfect finish. Professional compressed-air filtration for paint booths,
               automotive refinishing and industrial coating. Remove water,
               oil aerosols and fine particles before they reach your spray gun.
+            </p>
+
+            <p className="text-sm text-gray-300 leading-relaxed mt-4 max-w-xl">
+              This page covers the compressed-air supply to the spray gun
+              (water separators, coalescing and carbon filters, dryers). It does
+              not cover booth extraction or ceiling filter media.
             </p>
 
             <div className="flex flex-wrap gap-x-7 gap-y-5 mt-8">
@@ -750,8 +766,9 @@ export default function PaintBoothPage() {
           <h2 className="text-2xl md:text-3xl font-bold text-center">
             Complete the Air Supply for Your Spray Booth
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">
             {[
+              ["Air Compressors", "/products/compressors"],
               ["Refrigerated Air Dryers", "/products/air-dryers/refrigerated"],
               ["Desiccant Air Dryers", "/products/air-dryers/adsorption"],
               ["Compressed Air Filters", "/products/filtration"],

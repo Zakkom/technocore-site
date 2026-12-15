@@ -5,63 +5,105 @@ import SiteLayout from "../../components/SiteLayout";
 
 const items = [
   {
+    key: "compressors",
+    title: "Air Compressors",
+    desc: "Piston · Screw · Oil-free · Sized with dryers & filtration",
+    href: "/products/compressors",
+    img: "/images/compressors/screw-vda.jpg",
+  },
+  {
     key: "nitrogen",
     title: "Nitrogen Generators",
-    desc: "PSA 97–99.9995% · SKID/BOX · ROI & sizing",
+    desc: "PSA up to 99.999% N₂ · Skid & containerised · Sizing & quotes",
     href: "/products/nitrogen",
     img: "/images/n2-generator.jpg",
   },
   {
     key: "oxygen",
     title: "Oxygen Generators",
-    desc: "PSA 90–95% · SKID/BOX · Low energy use",
+    desc: "PSA up to 95% O₂ · Skid & containerised · On-site supply",
     href: "/products/oxygen",
     img: "/images/o2-skid.jpg",
   },
   {
     key: "ref-dryers",
-    title: "Refrigeration Air Dryers",
-    desc: "+3 °C PDP · up to 13,200 m³/h",
-    href: "/products/air-dryers",
+    title: "Refrigerated Air Dryers",
+    desc: "+3 °C PDP · 20–13,200 m³/h",
+    href: "/products/air-dryers/refrigerated",
     img: "/images/rdp-dryer.jpg",
   },
   {
     key: "ads-dryers",
-    title: "Adsorption (Desiccant) Dryers",
-    desc: "to −40 °C PDP · SIMATIC PLC",
-    href: "/products/air-dryers#desiccant",
+    title: "Desiccant (Adsorption) Air Dryers",
+    desc: "To −40 °C PDP · Heatless & heat-regenerated",
+    href: "/products/air-dryers/adsorption",
     img: "/images/HPR-DRY.jpg",
   },
   {
     key: "filtration",
-    title: "Filtration Systems",
-    desc: "Coalescing · Particulate · Carbon · Sterile",
+    title: "Compressed Air Filtration",
+    desc: "Coalescing · Particulate · Carbon · Replacement elements",
     href: "/products/filtration",
     img: "/images/filtration-units.jpg",
   },
   {
     key: "paint",
     title: "Paint Booth Air Preparation",
-    desc: "Dryers · Multi-stage filters · Distribution",
+    desc: "Dryers · Multi-stage filters · Point-of-use air",
     href: "/products/paint-booth",
     img: "/images/paint-booth.jpg",
   },
   {
     key: "chillers",
-    title: "Chillers & Turnkey Systems",
-    desc: "PCI 2–180 kW · SKID/BOX · Install & service",
+    title: "Industrial Chillers",
+    desc: "Process cooling · Compact to large industrial · Install & service",
     href: "/products/chillers",
     img: "/images/chiller-pci.jpg",
   },
+  {
+    key: "monitoring",
+    title: "Air Quality & Monitoring",
+    desc: "Dew point · Flow · Leak detection · Air purity",
+    href: "/products/air-quality-monitoring",
+    img: "/images/monitoring/os-551-p6.jpg",
+  },
 ];
+
+const itemListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "TechnoCore product ranges",
+  itemListElement: items.map((it, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: it.title,
+    url: `https://www.technocore.ie${it.href}`,
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.technocore.ie/" },
+    { "@type": "ListItem", position: 2, name: "Products", item: "https://www.technocore.ie/products" },
+  ],
+};
 
 export default function ProductsIndex() {
   return (
     <SiteLayout>
       <Head>
-        <title>Products | TechnoCore</title>
-        <meta name="description" content="TechnoCore products: nitrogen & oxygen generators, air dryers, filtration, paint booth air prep, chillers & turnkey packages." />
+        <title>Compressed Air & Gas Equipment Ireland | Products | TechnoCore</title>
+        <meta name="description" content="Industrial compressed air and gas equipment in Ireland: air compressors, nitrogen and oxygen generators, air dryers, filtration, chillers and air quality monitoring. Request a quote from TechnoCore." />
         <link rel="canonical" href="https://www.technocore.ie/products" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Compressed Air & Gas Equipment Ireland | Products | TechnoCore" />
+        <meta property="og:description" content="Air compressors, nitrogen and oxygen generators, air dryers, filtration, chillers and monitoring for Irish industry." />
+        <meta property="og:url" content="https://www.technocore.ie/products" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       </Head>
 
       <div className="relative">
@@ -86,20 +128,28 @@ export default function ProductsIndex() {
 
 <header className="text-center px-4 pt-6 pb-2">
   <h1 className="text-3xl md:text-4xl font-bold">
-    Industrial Nitrogen & Oxygen Generators | Compressed Air & Gas Solutions in Ireland
+    Industrial Compressed Air & Gas Equipment in Ireland
   </h1>
   <p className="text-green-400 mt-2 text-lg md:text-xl">
-    PSA Systems · Air Dryers · Air & Gas Filtration · Turnkey Installations
+    Compressors · Nitrogen & Oxygen Generators · Air Dryers · Filtration · Chillers
   </p>
   <p className="text-gray-300 mt-3 max-w-3xl mx-auto">
-    Engineering supplier in Ireland for gas generation and air treatment — from PSA nitrogen/oxygen
-    generators to filtration, chillers, air dryers, and fully integrated turnkey compressed air systems.
+    TechnoCore is an Irish engineering supplier of compressed air and gas systems: air compressors,
+    PSA nitrogen and oxygen generators, dryers, filtration, chillers and monitoring, sized and quoted
+    for your process. See our{" "}
+    <Link href="/compressed-air-treatment-ireland" className="text-green-400 underline">
+      compressed air treatment
+    </Link>{" "}
+    page for complete systems, or{" "}
+    <Link href="/contact" className="text-green-400 underline">
+      request a quote
+    </Link>.
   </p>
 </header>
 
       <main className="bg-black px-6 py-10">
         <h2 className="text-3xl md:text-4xl font-bold text-green-400 text-center mb-8">
-          Products
+          Product Ranges
         </h2>
 
         <div className="max-w-7xl mx-auto grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">

@@ -176,6 +176,26 @@ export default function OxygenPage() {
         "Compressed and cleaned ambient air passes through molecular sieve beds. Oxygen passes through as product gas while other gases are adsorbed. Two beds alternate between adsorption and regeneration to maintain continuous oxygen production.",
     },
     {
+      question: "What is an industrial oxygen generator used for?",
+      answer:
+        "An industrial PSA oxygen generator produces oxygen on site for processes such as aquaculture, ozone generation and water treatment, welding and brazing, glass production and metallurgical lancing. It replaces cylinder or bulk oxygen deliveries where steady consumption justifies it.",
+    },
+    {
+      question: "Can these generators be used for medical oxygen?",
+      answer:
+        "No. This page covers industrial oxygen generation. Medical oxygen is regulated and has separate purity, quality-system and approval requirements, so it must not be assumed to be met by an industrial generator. Contact us with the application and we will tell you what is and is not suitable.",
+    },
+    {
+      question: "How much does an oxygen generator cost?",
+      answer:
+        "The price depends on oxygen flow, purity, operating pressure and whether you need only the generator or a complete skid with compressor, air treatment and receivers. Send your required flow, purity and operating hours and we will provide a proposal with pricing.",
+    },
+    {
+      question: "Do you supply oxygen generators throughout Ireland?",
+      answer:
+        "Yes. TechnoCore supplies on-site PSA oxygen generation systems for industrial customers across Ireland, including selection, installation coordination and technical support.",
+    },
+    {
       question: "Can TechnoCore supply the complete oxygen system?",
       answer:
         "Yes. TechnoCore can configure compressed-air supply, air treatment, PSA oxygen generation, receivers, controls and downstream equipment as one engineered system.",
@@ -222,14 +242,24 @@ export default function OxygenPage() {
     url: "https://www.technocore.ie/products/oxygen",
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.technocore.ie/" },
+      { "@type": "ListItem", position: 2, name: "Products", item: "https://www.technocore.ie/products" },
+      { "@type": "ListItem", position: 3, name: "Oxygen Generators", item: "https://www.technocore.ie/products/oxygen" },
+    ],
+  };
+
   return (
     <SiteLayout>
       <Head>
-        <title>Oxygen Generators Ireland | PSA O2 Systems | TechnoCore</title>
+        <title>Industrial Oxygen Generators Ireland | PSA O2 | TechnoCore</title>
 
         <meta
           name="description"
-          content="PSA oxygen generators in Ireland for on-site O2 production up to 95% purity. TechnoCore supplies O-GEN systems, O2 skids, containerised packages, air treatment, installation and technical support."
+          content="Industrial PSA oxygen generators in Ireland: on-site O2 production up to 95% purity, 1–95 Nm³/h. O-GEN units, O2 skids and containerised packages with air treatment and support. Request a quote."
         />
 
         <meta
@@ -246,7 +276,7 @@ export default function OxygenPage() {
 
         <meta
           property="og:title"
-          content="Oxygen Generators Ireland | PSA O2 Systems | TechnoCore"
+          content="Industrial Oxygen Generators Ireland | PSA O2 | TechnoCore"
         />
 
         <meta
@@ -271,7 +301,7 @@ export default function OxygenPage() {
 
         <meta
           name="twitter:title"
-          content="Oxygen Generators Ireland | PSA O2 Systems | TechnoCore"
+          content="Industrial Oxygen Generators Ireland | PSA O2 | TechnoCore"
         />
 
         <meta
@@ -295,6 +325,13 @@ export default function OxygenPage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(serviceSchema),
+          }}
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
           }}
         />
       </Head>
@@ -328,8 +365,10 @@ export default function OxygenPage() {
 
             <p className="text-lg text-gray-200 leading-relaxed mt-7 max-w-xl">
               Reliable on-site oxygen production for industrial applications.
-              TechnoCore engineers and supplies PSA oxygen generation systems
-              across Ireland.
+              TechnoCore engineers and supplies industrial PSA oxygen
+              generators (O₂ makers) across Ireland, from standalone units to
+              complete skid and containerised systems. Send your required flow
+              and purity for a quotation.
             </p>
 
             <div className="flex flex-wrap gap-x-7 gap-y-5 mt-8">
@@ -731,6 +770,17 @@ export default function OxygenPage() {
                 around the PSA generator. TechnoCore can configure the
                 compressed-air supply, air treatment, oxygen generation,
                 storage and distribution system.
+              </p>
+
+              <p className="text-gray-700 leading-relaxed mt-4">
+                Related equipment:{" "}
+                <Link href="/products/compressors" className="text-green-800 underline">air compressors</Link>
+                {", "}
+                <Link href="/products/air-dryers" className="text-green-800 underline">air dryers</Link>
+                {", "}
+                <Link href="/products/filtration" className="text-green-800 underline">filtration</Link>
+                {" and "}
+                <Link href="/products/nitrogen" className="text-green-800 underline">nitrogen generators</Link>.
               </p>
 
               <Link

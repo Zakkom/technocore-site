@@ -2,7 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import Image from "next/image";
 import React from "react";
-import CookieConsent from "../../components/CookieConsent";
+import SiteLayout from "../../components/SiteLayout";
 import IrelandCoverage from "../../components/IrelandCoverage";
 
 const productGroups = [
@@ -123,6 +123,18 @@ const faqs = [
     a: "ISO 8573-1 specifies purity classes for particles, water and oil. Appropriate methods and instruments must be selected for each parameter and the relevant measurement standards. A single dew point reading cannot establish the full air purity class.",
   },
   {
+    q: "How do you measure dew point in compressed air?",
+    a: "Pressure dew point is measured with a dew point sensor installed in the air line, normally downstream of the dryer, or with a portable dew point instrument for spot checks. The sensor range must suit the dryer: a refrigerated dryer works around +3°C, while a desiccant dryer is typically monitored at −40°C or lower.",
+  },
+  {
+    q: "How can I find compressed air leaks?",
+    a: "Ultrasonic leak detectors locate leaks by their high-frequency sound, even in noisy plant. A leak survey records each leak so repairs can be prioritised. Combined with flow measurement it shows how much of the compressor output is being lost to leakage.",
+  },
+  {
+    q: "Do you supply compressed air flow meters?",
+    a: "Yes. Thermal mass flow sensors measure compressed air consumption at the main header or at individual points of use. Selection depends on pipe size, flow range, pressure and the data outputs you need.",
+  },
+  {
     q: "Does TechnoCore offer portable and permanent monitoring solutions?",
     a: "TechnoCore can assist with selecting portable measurement equipment and permanent monitoring components from the available product range based on the intended application and installation requirements.",
   },
@@ -152,52 +164,40 @@ export default function AirQualitySystemMonitoring() {
     url: canonical,
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.technocore.ie/" },
+      { "@type": "ListItem", position: 2, name: "Products", item: "https://www.technocore.ie/products" },
+      { "@type": "ListItem", position: 3, name: "Air Quality & System Monitoring", item: canonical },
+    ],
+  };
+
   return (
-    <main>
+    <SiteLayout>
       <Head>
         <title>Compressed Air Monitoring Ireland | Dew Point, Flow & Air Quality | TechnoCore</title>
-        <meta name="description" content="Compressed air monitoring in Ireland: dew point sensors, flow meters, pressure monitoring, leak detection, data logging and air purity analysers. Technical selection by TechnoCore." />
+        <meta name="description" content="Compressed air monitoring in Ireland: dew point sensors and monitors, compressed air flow meters, leak detectors, data loggers and air purity analysers. Send your application for technical selection." />
         <meta name="keywords" content="compressed air monitoring Ireland, dew point sensor Ireland, dew point monitor, compressed air flow meter Ireland, compressed air leak detector, air quality monitoring, ISO 8573-1, oil vapour sensor, particle counter, compressed air data logger" />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Air Quality & System Monitoring | TechnoCore Ireland" />
+        <meta property="og:title" content="Compressed Air Monitoring Ireland | Dew Point, Flow & Leak Detection | TechnoCore" />
         <meta property="og:description" content="Dew point, flow, pressure, leak detection and air purity instrumentation for industrial compressed air systems throughout Ireland." />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content="https://www.technocore.ie/images/filtration-units.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Air Quality & System Monitoring | TechnoCore" />
+        <meta name="twitter:title" content="Compressed Air Monitoring Ireland | Dew Point, Flow & Leak Detection | TechnoCore" />
         <meta name="twitter:description" content="Compressed air measurement, dew point monitoring, leak detection and air quality instrumentation in Ireland." />
         <meta name="twitter:image" content="https://www.technocore.ie/images/filtration-units.jpg" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       </Head>
 
       <div className="min-h-screen bg-black text-white font-sans">
-        <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-black/90 backdrop-blur-xl">
-          <div className="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2.5 group overflow-visible">
-              <div className="relative w-[108px] h-[58px] shrink-0 overflow-visible -ml-8">
-                <Image src="/logo.png" alt="TechnoCore" width={130} height={130} className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-[112px] h-[112px] max-w-none object-contain" />
-              </div>
-              <div className="leading-none">
-                <div className="text-[25px] font-bold tracking-tight">TechnoCore</div>
-                <div className="hidden sm:block text-[10px] uppercase tracking-[0.25em] text-gray-400 mt-1.5">Industrial Engineering</div>
-              </div>
-            </Link>
-            <div className="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-300">
-              <Link href="/#solutions" className="hover:text-green-400 transition-colors">Solutions</Link>
-              <Link href="/compressed-air-treatment-ireland" className="text-green-400 transition-colors">Air Treatment</Link>
-              <Link href="/#engineering" className="hover:text-green-400 transition-colors">Engineering</Link>
-              <Link href="/#industries" className="hover:text-green-400 transition-colors">Industries</Link>
-              <Link href="/about" className="hover:text-green-400 transition-colors">About</Link>
-              <Link href="/contact" className="hover:text-green-400 transition-colors">Contact</Link>
-            </div>
-            <Link href="#monitoring-enquiry" className="hidden sm:inline-flex bg-green-500 hover:bg-green-400 text-black font-semibold px-6 py-3 rounded-md transition">Request a Quote</Link>
-          </div>
-        </nav>
-
-        <header className="relative overflow-hidden border-b border-green-500/30 pt-[76px]">
+        <header className="relative overflow-hidden border-b border-green-500/30 pt-[76px] lg:pt-[96px]">
           <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: "url('/images/top-bg.jpg')" }} />
           <div className="relative max-w-7xl mx-auto px-6 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-10 items-center">
             <div>
@@ -272,6 +272,7 @@ export default function AirQualitySystemMonitoring() {
               <h2 className="text-3xl md:text-4xl font-bold">What Can Be Measured?</h2>
               <p className="text-gray-300 mt-5 leading-relaxed">Depending on the process, a monitoring installation may combine several sensors with a local display or data logger. The best measurement points are selected around the compressor, dryer, distribution network and critical end users.</p>
               <p className="text-gray-400 mt-4 leading-relaxed">For ISO 8573-1 related work, particle, water and oil measurements must be assessed separately using appropriate methods. We can help identify equipment suited to the required scope.</p>
+              <p className="text-gray-400 mt-4 leading-relaxed">Monitoring is most useful alongside correctly selected <Link href="/products/air-dryers" className="text-green-400 underline">compressed air dryers</Link>, <Link href="/products/filtration" className="text-green-400 underline">filtration</Link> and <Link href="/products/compressors" className="text-green-400 underline">air compressors</Link>.</p>
               <Link href="/compressed-air-treatment-ireland" className="inline-flex mt-6 text-green-400 hover:text-green-300 font-semibold">Explore Air Treatment Solutions →</Link>
             </div>
             <div className="bg-gray-900 border border-green-500/50 rounded-xl overflow-hidden">
@@ -328,11 +329,12 @@ export default function AirQualitySystemMonitoring() {
               <h2 className="text-3xl md:text-4xl font-bold mt-2">Request Compressed Air Monitoring Equipment</h2>
               <p className="text-gray-400 mt-4">Send your application details and we will help identify a suitable measurement solution.</p>
             </div>
-            <form action="https://formsubmit.co/sales@technocore.ie" method="POST" className="bg-gray-900 border border-green-500/50 rounded-xl p-6 md:p-8">
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_next" value="https://www.technocore.ie/thanks" />
-              <input type="hidden" name="_subject" value="Air Quality & System Monitoring Enquiry" />
-              <input type="hidden" name="_honey" value="" readOnly style={{ display: "none" }} />
+            <form action="https://api.web3forms.com/submit" method="POST" className="bg-gray-900 border border-green-500/50 rounded-xl p-6 md:p-8">
+              <input type="hidden" name="access_key" value="e03d7d9e-dae5-4631-a549-b15e9e45c508" />
+              <input type="hidden" name="redirect" value="https://www.technocore.ie/thanks" />
+              <input type="hidden" name="subject" value="Air Quality & System Monitoring Enquiry" />
+              <input type="hidden" name="from_name" value="TechnoCore Website" />
+              <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div><label htmlFor="monitoring-name" className="block text-gray-300 mb-1">Name *</label><input id="monitoring-name" name="name" required className="w-full px-4 py-2 rounded bg-gray-800 text-white border border-green-500" /></div>
                 <div><label htmlFor="monitoring-company" className="block text-gray-300 mb-1">Company</label><input id="monitoring-company" name="company" className="w-full px-4 py-2 rounded bg-gray-800 text-white border border-green-500" /></div>
@@ -347,46 +349,7 @@ export default function AirQualitySystemMonitoring() {
           </div>
         </section>
 
-        <footer className="bg-black border-t border-white/10">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14">
-            <div className="grid md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10">
-              <div>
-                <div className="flex items-center gap-3">
-                  <Image src="/logo.png" alt="TechnoCore" width={72} height={72} className="w-[72px] h-[72px] object-contain" />
-                  <div><div className="font-bold text-[27px] text-white">TechnoCore</div><div className="text-[10px] tracking-[0.23em] uppercase text-gray-400 mt-1">Industrial Engineering</div></div>
-                </div>
-                <p className="text-gray-400 mt-6 max-w-sm leading-relaxed">Industrial compressed air, gas generation, filtration, cooling and engineered utility systems in Ireland.</p>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-200">Solutions</h3>
-                <div className="mt-5 space-y-3 text-gray-400">
-                  {[["Compressed Air", "/compressed-air-treatment-ireland"], ["Nitrogen", "/products/nitrogen"], ["Oxygen", "/products/oxygen"], ["Air Dryers", "/products/air-dryers"], ["Filtration", "/products/filtration"], ["Chillers", "/products/chillers"], ["Paint Booth Air Preparation", "/products/paint-booth"]].map(([name, href]) => <Link key={href} href={href} className="block hover:text-green-400">{name}</Link>)}
-                </div>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-200">Company</h3>
-                <div className="mt-5 space-y-3 text-gray-400">
-                  {[["All Products", "/products"], ["About", "/about"], ["Contact", "/contact"], ["Privacy Policy", "/privacy-policy"]].map(([name, href]) => <Link key={href} href={href} className="block hover:text-green-400">{name}</Link>)}
-                  <button type="button" onClick={() => window.dispatchEvent(new Event("technocore:open-cookie-settings"))} className="block hover:text-green-400">Cookie Settings</button>
-                </div>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-200">Contact</h3>
-                <div className="mt-5 space-y-3 text-gray-400">
-                  <a href="mailto:sales@technocore.ie" className="block hover:text-green-400">sales@technocore.ie</a>
-                  <a href="tel:+353874386157" className="block hover:text-green-400">+353 87 438 6157</a>
-                  <div>Newtownmountkennedy, Co. Wicklow, Ireland</div>
-                </div>
-              </div>
-            </div>
-            <div className="mt-12 pt-7 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-sm text-gray-500">
-              <p>© {new Date().getFullYear()} TechnoCore Limited. All rights reserved.</p>
-              <p>Based in Newtownmountkennedy, Co. Wicklow · Supporting industrial customers throughout Ireland</p>
-            </div>
-          </div>
-        </footer>
-        <CookieConsent />
       </div>
-    </main>
+    </SiteLayout>
   );
 }
