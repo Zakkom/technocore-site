@@ -61,17 +61,47 @@ const SelectionIcon = () => (
   </svg>
 );
 
+const faqs = [
+  {
+    q: "What does TechnoCore do?",
+    a: "TechnoCore supplies and helps specify compressed air treatment (dryers, filters, monitoring), nitrogen and oxygen generators, industrial chillers and related utility equipment for industrial customers in Ireland.",
+  },
+  {
+    q: "Where is TechnoCore based?",
+    a: "TechnoCore Limited is registered in Newtownmountkennedy, Co. Wicklow, and supplies customers across Ireland.",
+  },
+  {
+    q: "Is TechnoCore the manufacturer of the equipment?",
+    a: "No. TechnoCore is a supplier. Equipment is from the OMEGA AIR portfolio, and TechnoCore helps match it to your flow, pressure, purity and dew point requirements.",
+  },
+  {
+    q: "What information is needed for a quotation?",
+    a: "Required flow, working pressure, target purity or dew point, ambient and inlet conditions, duty cycle, and any existing compressor or piping details. A photo of the data plate of existing equipment also helps.",
+  },
+];
+
+const productAreas = [
+  { name: "Air Compressors", href: "/products/compressors" },
+  { name: "Compressed Air Dryers", href: "/products/air-dryers" },
+  { name: "Compressed Air Filtration", href: "/products/filtration" },
+  { name: "Nitrogen Generators", href: "/products/nitrogen" },
+  { name: "Oxygen Generators", href: "/products/oxygen" },
+  { name: "Industrial Chillers", href: "/products/chillers" },
+  { name: "Air Quality Monitoring", href: "/products/air-quality-monitoring" },
+  { name: "Spray Booth Air Filters", href: "/products/paint-booth" },
+];
+
 export default function AboutPage() {
   return (
     <SiteLayout>
       <Head>
         <title>
-          About TechnoCore | Industrial Air & Gas Engineering Ireland
+          About TechnoCore | Compressed Air & Gas Engineering Ireland
         </title>
 
         <meta
           name="description"
-          content="TechnoCore is an Irish engineering company supplying and integrating compressed air treatment, nitrogen and oxygen generation, filtration, dryers, chillers and industrial utility systems across Ireland."
+          content="TechnoCore Limited, Co. Wicklow: supplier of OMEGA AIR compressed air treatment, nitrogen and oxygen generators, filters, dryers and chillers to Irish industry."
         />
 
         <meta name="robots" content="index, follow" />
@@ -83,12 +113,12 @@ export default function AboutPage() {
 
         <meta
           property="og:title"
-          content="About TechnoCore | Industrial Engineering Ireland"
+          content="About TechnoCore | Compressed Air & Gas Engineering Ireland"
         />
 
         <meta
           property="og:description"
-          content="Engineering and system integration for compressed air, industrial gas generation and process utility systems across Ireland."
+          content="Wicklow-based supplier of compressed air treatment, nitrogen and oxygen generators, filtration, dryers and chillers across Ireland."
         />
 
         <meta
@@ -108,7 +138,7 @@ export default function AboutPage() {
 
         <meta
           name="twitter:title"
-          content="About TechnoCore | Industrial Engineering Ireland"
+          content="About TechnoCore | Compressed Air & Gas Engineering Ireland"
         />
 
         <meta
@@ -126,24 +156,63 @@ export default function AboutPage() {
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "AboutPage",
-              url: "https://www.technocore.ie/about",
-              mainEntity: {
-                "@type": "Organization",
-                name: "TechnoCore Limited",
-                url: "https://www.technocore.ie",
-                identifier: {
-                  "@type": "PropertyValue",
-                  name: "CRO Number",
-                  value: "791230",
+              "@graph": [
+                {
+                  "@type": "AboutPage",
+                  "@id": "https://www.technocore.ie/about#page",
+                  url: "https://www.technocore.ie/about",
+                  name: "About TechnoCore",
+                  mainEntity: { "@id": "https://www.technocore.ie/#organization" },
                 },
-                address: {
-                  "@type": "PostalAddress",
-                  addressLocality: "Newtownmountkennedy",
-                  addressRegion: "Co. Wicklow",
-                  addressCountry: "IE",
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.technocore.ie/#organization",
+                  name: "TechnoCore Limited",
+                  alternateName: "TechnoCore",
+                  url: "https://www.technocore.ie",
+                  logo: "https://www.technocore.ie/logo.png",
+                  email: "sales@technocore.ie",
+                  foundingDate: "2025-06-20",
+                  description:
+                    "Irish supplier of compressed air treatment, nitrogen and oxygen generators, filtration, dryers and industrial chillers (OMEGA AIR equipment).",
+                  knowsAbout: [
+                    "Compressed air treatment",
+                    "Nitrogen generators",
+                    "Oxygen generators",
+                    "Compressed air dryers",
+                    "Compressed air filtration",
+                    "Industrial chillers",
+                    "Air quality monitoring",
+                  ],
+                  identifier: {
+                    "@type": "PropertyValue",
+                    name: "CRO Number",
+                    value: "791230",
+                  },
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Newtownmountkennedy",
+                    addressRegion: "Co. Wicklow",
+                    addressCountry: "IE",
+                  },
+                  areaServed: { "@type": "Country", name: "Ireland" },
                 },
-              },
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.technocore.ie" },
+                    { "@type": "ListItem", position: 2, name: "About", item: "https://www.technocore.ie/about" },
+                  ],
+                },
+                {
+                  "@type": "FAQPage",
+                  mainEntity: faqs.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                  })),
+                },
+              ],
             }),
           }}
         />
@@ -156,7 +225,7 @@ export default function AboutPage() {
   <div className="absolute inset-0">
     <Image
       src="/images/about-hero.jpg"
-      alt="Industrial gas generation and process utility installation"
+      alt="Industrial nitrogen generation and compressed air treatment installation in Ireland"
       fill
       priority
       sizes="100vw"
@@ -171,7 +240,7 @@ export default function AboutPage() {
   <div className="relative z-10 max-w-7xl mx-auto px-6 py-28 w-full">
     <div className="max-w-[720px]">
       <p className="text-green-400 text-xs md:text-sm font-bold tracking-[0.23em] uppercase">
-        Industrial Engineering • Ireland
+        Compressed Air & Gas Engineering • Ireland
       </p>
 
       <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.96] mt-5">
@@ -182,9 +251,9 @@ export default function AboutPage() {
       </h1>
 
       <p className="text-lg md:text-xl text-gray-200 leading-relaxed mt-8 max-w-[650px]">
-        TechnoCore supplies and integrates compressed-air treatment,
-        on-site gas generation and process utility systems for industrial
-        customers across Ireland.
+        TechnoCore, based in Co. Wicklow, supplies compressed-air treatment,
+        on-site nitrogen and oxygen generation and process cooling for
+        industrial customers across Ireland.
       </p>
 
       <div className="flex flex-col sm:flex-row gap-4 mt-10">
@@ -433,9 +502,13 @@ export default function AboutPage() {
               </p>
 
               <p className="text-gray-700 leading-relaxed mt-5">
-                Solutions can include compressed-air treatment, adsorption
-                drying, filtration, on-site gas generation, storage,
-                instrumentation and process cooling.
+                Solutions can include{" "}
+                <Link href="/products/air-dryers" className="text-green-700 font-semibold hover:underline">compressed-air dryers</Link>,{" "}
+                <Link href="/products/filtration" className="text-green-700 font-semibold hover:underline">filtration</Link>, on-site{" "}
+                <Link href="/products/nitrogen" className="text-green-700 font-semibold hover:underline">nitrogen</Link> and{" "}
+                <Link href="/products/oxygen" className="text-green-700 font-semibold hover:underline">oxygen</Link> generation, storage,{" "}
+                <Link href="/products/air-quality-monitoring" className="text-green-700 font-semibold hover:underline">instrumentation</Link> and{" "}
+                <Link href="/products/chillers" className="text-green-700 font-semibold hover:underline">process cooling</Link>.
               </p>
 
               <Link
@@ -450,7 +523,7 @@ export default function AboutPage() {
               <div className="relative w-full aspect-[4/3]">
                 <Image
                   src="/images/about-engineering.jpg"
-                  alt="Industrial compressed air and gas treatment equipment"
+                  alt="Compressed air dryers and gas treatment equipment supplied in Ireland"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -477,7 +550,7 @@ export default function AboutPage() {
 <section className="relative overflow-hidden bg-black text-white">
   <Image
     src="/images/about-industries.jpg"
-    alt="Industries supported by TechnoCore engineering solutions"
+    alt="Irish industries using compressed air, nitrogen and oxygen systems"
     fill
     sizes="100vw"
     className="object-cover opacity-80"
@@ -559,7 +632,7 @@ export default function AboutPage() {
               </h2>
 
               <p className="text-gray-700 leading-relaxed mt-6">
-                TechnoCore supplies equipment from the OMEGA AIR portfolio for
+                TechnoCore is a supplier of OMEGA AIR equipment for
                 compressed-air treatment, filtration, gas generation and
                 process cooling applications.
               </p>
@@ -586,6 +659,33 @@ export default function AboutPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================
+          PRODUCT AREAS — INTERNAL LINKS
+      ====================================================== */}
+      <section className="bg-[#edf2ee] text-black">
+        <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+          <p className="text-green-700 text-xs font-bold tracking-[0.2em] uppercase">
+            What We Supply
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-bold leading-tight mt-4">
+            Equipment ranges
+          </h2>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#b2c0b5] mt-10">
+            {productAreas.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                className="bg-[#d7e0d9] hover:bg-white px-5 py-5 font-semibold text-sm transition"
+              >
+                {p.name} →
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -637,6 +737,33 @@ export default function AboutPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================
+          FAQ
+      ====================================================== */}
+      <section className="bg-[#e4ebe5] text-black">
+        <div className="max-w-4xl mx-auto px-6 py-16 lg:py-20">
+          <p className="text-green-700 text-xs font-bold tracking-[0.2em] uppercase">
+            Quick Answers
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-bold leading-tight mt-4">
+            About TechnoCore
+          </h2>
+
+          <div className="mt-8 divide-y divide-[#a7b6aa] border-y border-[#a7b6aa]">
+            {faqs.map((f) => (
+              <details key={f.q} className="group py-5">
+                <summary className="cursor-pointer font-semibold list-none flex justify-between gap-4">
+                  {f.q}
+                  <span className="text-green-700 group-open:rotate-45 transition">+</span>
+                </summary>
+                <p className="text-gray-700 leading-relaxed mt-3">{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
