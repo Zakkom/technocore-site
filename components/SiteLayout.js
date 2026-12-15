@@ -43,20 +43,32 @@ export default function SiteLayout({ children }) {
         />
       )}
       {/* FOOTER */}
-      <footer className="border-t border-green-500 py-10 text-gray-400 text-sm">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-left">
+      <footer className="border-t border-white/10 bg-black py-14 text-gray-400 text-[15px]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 text-left">
             <div>
-              <span className="text-white font-semibold">TechnoCore</span>
-              <p className="mt-2 text-gray-400">
+              <Link href="/" className="flex items-center gap-3">
+                <Image
+                  src="/logo.png"
+                  alt="TechnoCore logo"
+                  width={72}
+                  height={72}
+                  className="w-[72px] h-[72px] object-contain"
+                />
+                <span>
+                  <span className="block text-white font-bold text-2xl leading-none">TechnoCore</span>
+                  <span className="block text-[10px] uppercase tracking-[0.23em] text-gray-400 mt-1.5">Industrial Engineering</span>
+                </span>
+              </Link>
+              <p className="mt-6 max-w-sm leading-relaxed text-gray-400">
                 Industrial compressed air, gas generation, filtration,
                 cooling and engineered utility systems in Ireland.
               </p>
             </div>
 
             <div>
-              <p className="text-white font-semibold mb-3">Solutions</p>
-              <ul className="space-y-2">
+              <p className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-200 mb-5">Solutions</p>
+              <ul className="space-y-3">
                 {solutions.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="hover:text-green-400">
@@ -68,8 +80,8 @@ export default function SiteLayout({ children }) {
             </div>
 
             <div>
-              <p className="text-white font-semibold mb-3">Company</p>
-              <ul className="space-y-2">
+              <p className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-200 mb-5">Company</p>
+              <ul className="space-y-3">
                 <li>
                   <Link href="/products" className="hover:text-green-400">
                     All Products
@@ -123,8 +135,8 @@ export default function SiteLayout({ children }) {
             </div>
 
             <div>
-              <p className="text-white font-semibold mb-3">Contact</p>
-              <ul className="space-y-2">
+              <p className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-200 mb-5">Contact</p>
+              <ul className="space-y-3">
                 <li>
                   <a href="tel:+353874386157" className="hover:text-green-400">
                     +353 87 438 6157
