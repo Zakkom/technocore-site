@@ -24,6 +24,7 @@ const solutions = [
   { label: "Air Quality Monitoring", href: "/products/air-quality-monitoring" },
   { label: "Medical & Breathing Air", href: "/products/medical-breathing-air-treatment" },
   { label: "Compressed Air Treatment", href: "/compressed-air-treatment-ireland" },
+  { label: "Compressed Air Testing", href: "/services/air-testing" },
 ];
 
 export default function SiteLayout({ children }) {
