@@ -143,7 +143,7 @@ const fmt = (n, d = 0) =>
     : "-";
 
 const inputCls =
-  "w-full bg-[#0b141a] border border-gray-700 focus:border-green-500 outline-none rounded-lg px-4 py-3 text-white placeholder:text-gray-500";
+  "w-full bg-gray-800 border border-green-500/60 focus:border-green-400 outline-none rounded-lg px-4 py-3 text-white placeholder:text-gray-400";
 
 function Field({ label, hint, children }) {
   return (
@@ -638,7 +638,7 @@ export default function NitrogenLaserCuttingPage() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
 
         <div className="relative max-w-7xl mx-auto px-6 py-24 w-full">
           <div className="max-w-3xl">
@@ -946,7 +946,7 @@ export default function NitrogenLaserCuttingPage() {
       </section>
 
       {/* ENQUIRY */}
-      <section id="enquiry" className="bg-[#050a0d] py-20 px-6 border-t border-gray-800 scroll-mt-24">
+      <section id="enquiry" className="bg-black py-20 px-6 border-t border-green-500/30 scroll-mt-24">
         <div className="max-w-5xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] gap-12">
           <div>
             <p className="text-green-400 uppercase tracking-wider font-semibold text-sm">
@@ -975,7 +975,7 @@ export default function NitrogenLaserCuttingPage() {
           <form
             action="https://api.web3forms.com/submit"
             method="POST"
-            className="border border-gray-800 bg-[#081115] rounded-2xl p-6 md:p-8"
+            className="border border-green-500/50 bg-gray-900 rounded-2xl p-6 md:p-8"
           >
             <input type="hidden" name="access_key" value="e03d7d9e-dae5-4631-a549-b15e9e45c508" />
             <input type="hidden" name="subject" value="Laser cutting nitrogen enquiry - TechnoCore" />

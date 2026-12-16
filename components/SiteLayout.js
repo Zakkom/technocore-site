@@ -25,6 +25,7 @@ const solutions = [
   { label: "Medical & Breathing Air", href: "/products/medical-breathing-air-treatment" },
   { label: "Compressed Air Treatment", href: "/compressed-air-treatment-ireland" },
   { label: "Compressed Air Testing", href: "/services/air-testing" },
+  { label: "Nitrogen for Laser Cutting", href: "/products/nitrogen/laser-cutting" },
 ];
 
 export default function SiteLayout({ children }) {

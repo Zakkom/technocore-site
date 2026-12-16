@@ -22,6 +22,8 @@ const productLinks = [
 const solutionLinks = [
   { label: "Compressed Air Treatment", href: "/compressed-air-treatment-ireland" },
   { label: "Paint Booth Air Preparation", href: "/products/paint-booth" },
+  { label: "Compressed Air Testing", href: "/services/air-testing" },
+  { label: "Nitrogen for Laser Cutting", href: "/products/nitrogen/laser-cutting" },
 ];
 const menus = [
   { label: "Products", links: productLinks },

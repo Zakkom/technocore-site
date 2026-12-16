@@ -329,6 +329,29 @@ export default function NitrogenPage() {
       </section>
 
       {/* INTRO */}
+      {/* LASER CUTTING PROMO */}
+      <section className="bg-[#0b6b45] text-white">
+        <div className="max-w-7xl mx-auto px-6 py-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+          <div>
+            <p className="text-green-100 text-xs font-bold tracking-[0.2em] uppercase">
+              Laser cutting
+            </p>
+            <p className="text-xl md:text-2xl font-semibold mt-2">
+              Paying for nitrogen cylinders? Calculate what an on-site generator saves.
+            </p>
+            <p className="text-green-50 mt-2">
+              Purity by material, nozzle flow table and a cylinder vs generator cost calculator.
+            </p>
+          </div>
+          <Link
+            href="/products/nitrogen/laser-cutting#calculator"
+            className="inline-flex justify-center bg-white text-[#0b6b45] font-bold px-8 py-4 hover:bg-green-50 transition whitespace-nowrap"
+          >
+            Nitrogen for laser cutting →
+          </Link>
+        </div>
+      </section>
+
       <section className="bg-black py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
