@@ -720,6 +720,37 @@ export default function NitrogenLaserCuttingPage() {
               </div>
             ))}
           </div>
+
+          <div className="grid lg:grid-cols-2 gap-10 items-center mt-14">
+            <figure className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-green-500/40">
+              <Image
+                src="/images/laser-cutting.jpg"
+                alt="Fibre laser cutting head cutting sheet metal with nitrogen assist gas"
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+            </figure>
+            <div>
+              <p className="text-green-400 font-semibold uppercase tracking-wider text-sm">
+                At the nozzle
+              </p>
+              <h3 className="text-2xl md:text-3xl font-bold mt-3">
+                The gas decides the edge
+              </h3>
+              <p className="text-gray-300 mt-4 leading-relaxed">
+                With nitrogen the cut is made by the laser alone and the gas
+                blows the molten metal out of the kerf. No oxide forms on the
+                edge, so stainless and aluminium parts come off the machine
+                bright and ready to weld, powder coat or bend.
+              </p>
+              <p className="text-gray-400 mt-4 leading-relaxed">
+                That is why purity, pressure and flow have to stay stable for
+                the whole shift: a drop at the nozzle shows up as dross or a
+                dull edge on the part.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
