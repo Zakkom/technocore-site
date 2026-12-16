@@ -464,6 +464,13 @@ export default function NitrogenPage() {
                 Laser cutting, food packaging, pharmaceutical, electronics,
                 inerting, chemical and process industries.
               </p>
+
+              <Link
+                href="/products/nitrogen/laser-cutting"
+                className="inline-block mt-3 text-green-400 hover:text-green-300 font-semibold"
+              >
+                Nitrogen for laser cutting: purity, flow and cost calculator →
+              </Link>
             </div>
 
             <div className="border border-gray-800 rounded-2xl p-8 bg-black hover:border-green-500 transition">

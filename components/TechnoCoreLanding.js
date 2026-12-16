@@ -13,6 +13,7 @@ export default function TechnoCoreLanding() {
       href: "/compressed-air-treatment-ireland",
       image: "/images/rdp-dryer.jpg",
       tag: "AIR QUALITY",
+      alt: "Refrigerated compressed air dryer for industrial compressed air treatment",
       contain: true,
     },
     {
@@ -22,6 +23,7 @@ export default function TechnoCoreLanding() {
       href: "/products/nitrogen",
       image: "/images/n2-generator.jpg",
       tag: "ON-SITE N₂",
+      alt: "PSA nitrogen generator for on-site industrial nitrogen supply",
       contain: true,
     },
     {
@@ -31,6 +33,7 @@ export default function TechnoCoreLanding() {
       href: "/products/oxygen",
       image: "/images/o2-skid.jpg",
       tag: "ON-SITE O₂",
+      alt: "Skid-mounted PSA oxygen generator for industrial use",
       contain: false,
     },
     {
@@ -40,6 +43,7 @@ export default function TechnoCoreLanding() {
       href: "/products/filtration",
       image: "/images/filtration-units.jpg",
       tag: "FILTRATION",
+      alt: "Industrial compressed air filter housings",
       contain: true,
     },
     {
@@ -49,6 +53,7 @@ export default function TechnoCoreLanding() {
       href: "/products/chillers",
       image: "/images/chiller-pci.jpg",
       tag: "PROCESS COOLING",
+      alt: "Industrial process water chiller",
       contain: false,
     },
     {
@@ -58,6 +63,7 @@ export default function TechnoCoreLanding() {
       href: "/products/paint-booth",
       image: "/images/paint-booth.jpg",
       tag: "SPRAY FINISHING",
+      alt: "Compressed air filtration unit for spray paint booth",
       contain: true,
     },
   ];
@@ -76,7 +82,7 @@ export default function TechnoCoreLanding() {
     { number: "02", title: "Medical Devices", lines: ["Controlled manufacturing", "Clean utilities", "Process gases"] },
     { number: "03", title: "Food & Beverage", lines: ["Production air", "Packaging nitrogen", "Dry & filtered utilities"] },
     { number: "04", title: "Manufacturing", lines: ["Automation utilities", "Production air", "Reliable plant supply"] },
-    { number: "05", title: "Laser Cutting", lines: ["High-purity nitrogen", "Cutting applications", "Stable gas supply"] },
+    { number: "05", title: "Laser Cutting", lines: ["High-purity nitrogen", "Assist gas for cutting", "Stable gas supply"], href: "/products/nitrogen/laser-cutting" },
     { number: "06", title: "Electronics", lines: ["Sensitive production", "Clean process air", "Inert gas systems"] },
     { number: "07", title: "Automotive", lines: ["Compressed air treatment", "Nitrogen applications", "Production utilities"] },
     { number: "08", title: "Process Industry", lines: ["Engineered utility packages", "Gas systems", "Demanding applications"] },
@@ -120,7 +126,7 @@ export default function TechnoCoreLanding() {
     "w-full bg-[#edf1ee] border border-black/15 px-4 py-3.5 text-black placeholder:text-gray-500 outline-none focus:border-green-700";
 
   return (
-    <main className="min-h-screen bg-[#050806] text-white overflow-hidden">
+    <div className="min-h-screen bg-[#050806] text-white overflow-hidden">
       <style jsx global>{`
         html,
         body,
@@ -132,12 +138,14 @@ export default function TechnoCoreLanding() {
 
       <SiteHeader />
 
+      <main>
+
       {/* HERO */}
       <section className="relative min-h-[760px] lg:min-h-[800px] flex items-center pt-[76px] lg:pt-[96px]">
         <div className="absolute inset-0">
           <Image
             src="/images/nitrogen-hero.png"
-            alt="Industrial compressed air and gas engineering system"
+            alt="Nitrogen generator and compressed air treatment system installed at an industrial site in Ireland"
             fill
             priority
             sizes="100vw"
@@ -240,6 +248,12 @@ export default function TechnoCoreLanding() {
                 compressed air and gas solutions for real production environments.
               </p>
 
+              <p className="text-gray-600 leading-relaxed mt-5">
+                Equipment is supplied from the OMEGA AIR range, including
+                dryers, filters, nitrogen and oxygen generators and chillers.
+                TechnoCore is a supplier, not the manufacturer.
+              </p>
+
               <Link
                 href="/about"
                 className="inline-flex mt-7 text-green-700 hover:text-green-600 font-bold"
@@ -253,7 +267,7 @@ export default function TechnoCoreLanding() {
           <div className="relative min-h-[420px] lg:min-h-full">
             <Image
               src="/images/nitrogen-complete-system.png"
-              alt="Complete industrial utility system"
+              alt="Complete compressed air and nitrogen generation system on a skid"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover brightness-[1.08]"
@@ -301,7 +315,7 @@ export default function TechnoCoreLanding() {
                 <div className="relative h-[280px] bg-[#dce2dd] overflow-hidden">
                   <Image
                     src={solution.image}
-                    alt={solution.title}
+                    alt={solution.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className={
@@ -332,6 +346,14 @@ export default function TechnoCoreLanding() {
                 </div>
               </Link>
             ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <span className="text-gray-400">Also:</span>
+            <Link href="/products/compressors" className="text-green-400 hover:text-green-300 underline underline-offset-4">Air Compressors</Link>
+            <Link href="/products/air-dryers" className="text-green-400 hover:text-green-300 underline underline-offset-4">Compressed Air Dryers</Link>
+            <Link href="/products/air-quality-monitoring" className="text-green-400 hover:text-green-300 underline underline-offset-4">Air Quality Monitoring</Link>
+            <Link href="/products/medical-breathing-air-treatment" className="text-green-400 hover:text-green-300 underline underline-offset-4">Medical &amp; Breathing Air Treatment</Link>
           </div>
         </div>
       </section>
@@ -388,10 +410,14 @@ export default function TechnoCoreLanding() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 mt-14">
-            {industries.map((industry) => (
-              <div
+            {industries.map((industry) => {
+              const Tag = industry.href ? Link : "div";
+              const tagProps = industry.href ? { href: industry.href } : {};
+              return (
+              <Tag
                 key={industry.number}
-                className="bg-[#07100b] p-8 min-h-[245px] hover:bg-[#0b1710] transition"
+                {...tagProps}
+                className="block bg-[#07100b] p-8 min-h-[245px] hover:bg-[#0b1710] transition"
               >
                 <div className="text-green-500 text-xs font-bold tracking-[0.2em]">
                   {industry.number}
@@ -402,9 +428,15 @@ export default function TechnoCoreLanding() {
                   {industry.lines.map((line) => (
                     <div key={line}>{line}</div>
                   ))}
+                  {industry.href && (
+                    <div className="pt-2 text-green-400 font-semibold">
+                      Nitrogen for laser cutting →
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              </Tag>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -571,15 +603,16 @@ export default function TechnoCoreLanding() {
               />
 
               <div className="grid sm:grid-cols-2 gap-5">
-                <input name="name" required placeholder="Name *" className={inputClass} />
-                <input name="company" placeholder="Company" className={inputClass} />
-                <input type="email" name="email" required placeholder="Email *" className={inputClass} />
-                <input name="phone" placeholder="Phone" className={inputClass} />
+                <input name="name" required aria-label="Name" placeholder="Name *" className={inputClass} />
+                <input name="company" aria-label="Company" placeholder="Company" className={inputClass} />
+                <input type="email" name="email" required aria-label="Email" placeholder="Email *" className={inputClass} />
+                <input name="phone" aria-label="Phone" placeholder="Phone" className={inputClass} />
 
                 <div className="sm:col-span-2">
                   <select
                     name="interest"
                     required
+                    aria-label="What do you need?"
                     className="w-full bg-[#edf1ee] border border-black/15 px-4 py-3.5 text-gray-700 outline-none focus:border-green-700"
                   >
                     <option value="">What do you need? *</option>
@@ -594,12 +627,13 @@ export default function TechnoCoreLanding() {
                   </select>
                 </div>
 
-                <input name="flow_capacity" placeholder="Flow / Capacity" className={inputClass} />
-                <input name="operating_pressure" placeholder="Operating Pressure" className={inputClass} />
+                <input name="flow_capacity" aria-label="Flow / Capacity" placeholder="Flow / Capacity" className={inputClass} />
+                <input name="operating_pressure" aria-label="Operating Pressure" placeholder="Operating Pressure" className={inputClass} />
 
                 <div className="sm:col-span-2">
                   <textarea
                     name="message"
+                    aria-label="Application / Requirements"
                     rows={5}
                     required
                     placeholder="Application / Requirements *"
@@ -626,6 +660,8 @@ export default function TechnoCoreLanding() {
           </div>
         </div>
       </section>
+
+      </main>
 
       {/* FOOTER */}
       <footer className="bg-black border-t border-white/10">
@@ -720,6 +756,6 @@ export default function TechnoCoreLanding() {
       </footer>
 
       <CookieConsent />
-    </main>
+    </div>
   );
 }
